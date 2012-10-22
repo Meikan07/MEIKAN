@@ -4,6 +4,7 @@ set(msrp_SRCS
   cliopt.cc
   msrp.cc
   spcre.cc
+  VCSCommand.cc
   )
 
 # Build

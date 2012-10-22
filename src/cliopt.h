@@ -1,43 +1,7 @@
 #ifndef __CLIOPT_H
 #define __CLIOPT_H
 
-class RenameCommand {
-  public:
-  /// returns non-zero value in case of an error
-  virtual int rename(const char *oldpath, const char *newpath, bool preserve_mode) {
-    return 1; // cannot rename!
-  };
-};
-
-class PlainRename : public RenameCommand {
-  typedef RenameCommand base;
-public:
-  virtual int rename(const char *oldpath, const char *newpath, bool preserve_mode);
-};
-
-class HgRename : public PlainRename {
-  typedef PlainRename base;
-public:
-  virtual int rename(const char *oldpath, const char *newpath, bool preserve_mode);
-};
-
-class SvnRename : public PlainRename {
-  typedef PlainRename base;
-public:
-  virtual int rename(const char *oldpath, const char *newpath, bool preserve_mode);
-};
-
-class GitRename : public PlainRename {
-  typedef PlainRename base;
-public:
-  virtual int rename(const char *oldpath, const char *newpath, bool preserve_mode);
-};
-
-class BzrRename : public PlainRename {
-  typedef PlainRename base;
-public:
-  virtual int rename(const char *oldpath, const char *newpath, bool preserve_mode);
-};
+class VCSCommand;
 
 class CliOpt {
   public:
@@ -55,16 +19,19 @@ class CliOpt {
     do_preserve = false;
 
     subdir_recursion = true;
+    
+    process_tracked_only = false;
 
-    renamer = new PlainRename();
+    renamer = 0; 
   }
 
-  RenameCommand *renamer;
+  VCSCommand *renamer;
 
   bool case_insensitive, word_boundary;
   bool do_filenames, do_directorynames, do_contents;
   bool is_quiet, do_dot_paths;
   bool do_preserve;
+  bool process_tracked_only;
 
   bool subdir_recursion;
   /* returns true iff it was an option */
